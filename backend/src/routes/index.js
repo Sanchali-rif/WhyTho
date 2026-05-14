@@ -1,4 +1,14 @@
 const express = require('express');
 const router = express.Router();
 
+const { validateRequest } = require('../middlewares/validateRequest');
+const { apiLimiter } = require('../middlewares/rateLimiter');
+const { processAnalysis } = require('../controllers/analyzeController');
+const { getHistory, getInsights, clearSession } = require('../controllers/historyController');
+
+router.post('/analyze', apiLimiter, validateRequest, processAnalysis);
+router.get('/history', getHistory);
+router.get('/insights', getInsights);
+router.delete('/session', clearSession);
+
 module.exports = router;
