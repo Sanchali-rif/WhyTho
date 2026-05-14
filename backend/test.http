@@ -1,0 +1,42 @@
+### 1. Health check
+GET http://localhost:5000/api/v1/health
+
+### 2. Valid analysis — off-by-one bug
+POST http://localhost:5000/api/v1/analyze
+Content-Type: application/json
+
+{
+  "language": "javascript",
+  "code": "function search(arr, target) { for (let i = 0; i <= arr.length; i++) { if (arr[i] === target) return i; } return -1; }",
+  "sessionId": "test-session-001",
+  "platform": "leetcode"
+}
+
+### 3. Valid analysis — infinite loop bug
+POST http://localhost:5000/api/v1/analyze
+Content-Type: application/json
+
+{
+  "language": "python",
+  "code": "def countdown(n):\n    while n != 0:\n        print(n)\n        n -= 2",
+  "sessionId": "test-session-001",
+  "platform": "hackerrank"
+}
+
+### 4. Get history
+GET http://localhost:5000/api/v1/history?sessionId=test-session-001
+
+### 5. Get learning gap insights
+GET http://localhost:5000/api/v1/insights?sessionId=test-session-001
+
+### 6. Validation error test — missing code field
+POST http://localhost:5000/api/v1/analyze
+Content-Type: application/json
+
+{ "language": "javascript" }
+
+### 7. Clear session
+DELETE http://localhost:5000/api/v1/session
+Content-Type: application/json
+
+{ "sessionId": "test-session-001" }

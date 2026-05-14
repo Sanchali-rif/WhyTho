@@ -34,7 +34,7 @@ app.use(express.json({ limit: '10kb' }));
 
 app.use('/api/v1', routes);
 
-app.get('/health', (req, res) => {
+app.get('/api/v1/health', (req, res) => {
   res.json({
     status: 'healthy',
     timestamp: new Date().toISOString()
