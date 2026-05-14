@@ -1,4 +1,9 @@
 require('dotenv').config();
+
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled rejection:', reason);
+});
+
 const app = require('./src/app');
 const { connectDB } = require('./src/config/db');
 

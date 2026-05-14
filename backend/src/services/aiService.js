@@ -51,7 +51,14 @@ If no logical error is found, return:
   while (attempts < maxAttempts) {
     attempts++;
     try {
-      const response = await model.generateContent(fullPrompt);
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error("Gemini request timed out")), 10000)
+      );
+
+      const response = await Promise.race([
+        model.generateContent(fullPrompt),
+        timeoutPromise
+      ]);
       const rawString = response.response.text();
       
       try {
