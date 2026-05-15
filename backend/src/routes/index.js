@@ -3,10 +3,11 @@ const router = express.Router();
 
 const { validateRequest } = require('../middlewares/validateRequest');
 const { apiLimiter } = require('../middlewares/rateLimiter');
-const { processAnalysis } = require('../controllers/analyzeController');
+const { processAnalysis, processAnalysisStream } = require('../controllers/analyzeController');
 const { getHistory, getInsights, clearSession } = require('../controllers/historyController');
 
 router.post('/analyze', apiLimiter, validateRequest, processAnalysis);
+router.post('/analyze/stream', apiLimiter, validateRequest, processAnalysisStream);
 router.get('/history', getHistory);
 router.get('/insights', getInsights);
 router.delete('/session', clearSession);

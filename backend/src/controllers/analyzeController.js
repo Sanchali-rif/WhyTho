@@ -1,4 +1,4 @@
-const { analyzeCodeLogic } = require('../services/aiService');
+const { analyzeCodeLogic, analyzeCodeLogicStream } = require('../services/aiService');
 const { trackAndGetInsights } = require('../services/conceptTracker');
 const AnalysisLog = require('../models/AnalysisLog');
 
@@ -35,4 +35,52 @@ const processAnalysis = async (req, res, next) => {
   }
 };
 
-module.exports = { processAnalysis };
+const processAnalysisStream = async (req, res, next) => {
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+
+  try {
+    const { code, language } = req.body;
+    const sessionId = req.body.sessionId || req.ip;
+    const platform = req.body.platform || 'generic';
+
+    let fullText = '';
+    
+    await analyzeCodeLogicStream(code, language, (text) => {
+      fullText += text;
+      res.write('data: ' + JSON.stringify({ chunk: text }) + '\n\n');
+    });
+
+    let result;
+    try {
+      result = JSON.parse(fullText);
+    } catch (parseError) {
+      throw new Error("AI returned malformed JSON — analysis failed");
+    }
+
+    let insights = null;
+    if (result.hasError) {
+      insights = await trackAndGetInsights(sessionId, result.concept, result.severity, result.hasError);
+    }
+
+    AnalysisLog.create({
+      sessionId,
+      language,
+      codeSnippet: code,
+      conceptIdentified: result.concept,
+      severity: result.severity,
+      codeLength: code.length,
+      platform
+    }).catch(err => console.error('Error saving AnalysisLog:', err.message));
+
+    res.write('data: ' + JSON.stringify({ done: true, insights }) + '\n\n');
+    res.end();
+  } catch (error) {
+    res.write('data: ' + JSON.stringify({ error: error.message }) + '\n\n');
+    res.end();
+  }
+};
+
+module.exports = { processAnalysis, processAnalysisStream };
