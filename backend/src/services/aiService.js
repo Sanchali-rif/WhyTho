@@ -157,4 +157,67 @@ If no logical error is found, return:
   }
 };
 
-module.exports = { analyzeCodeLogic, analyzeCodeLogicStream };
+const simulateCodeExecution = async (code, language) => {
+  const systemPrompt = `Simulate the execution of this code for a typical input that 
+exposes the logic error. Trace every variable at every meaningful 
+step. Mark the exact step where the bug manifests with a note 
+explaining what goes wrong. Return only valid JSON.
+
+Return this JSON structure:
+{
+  "steps": [
+    {
+      "line": 2,
+      "operation": "Initialize i = 0",
+      "variables": { "i": 0, "arr.length": 5 },
+      "note": null
+    },
+    {
+      "line": 2,
+      "operation": "Check loop condition: i <= arr.length",
+      "variables": { "i": 5, "arr.length": 5 },
+      "note": "Bug: i equals arr.length, accessing arr[5] which is undefined"
+    }
+  ],
+  "bugStep": 3,
+  "summary": "The loop runs one iteration too many"
+}`;
+
+  const userMessage = buildUserMessage(code, language);
+  
+  const fullPrompt = `${systemPrompt}\n\n${userMessage}`;
+
+  let attempts = 0;
+  const maxAttempts = 3;
+
+  while (attempts < maxAttempts) {
+    attempts++;
+    try {
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error("Gemini request timed out")), 10000)
+      );
+
+      const response = await Promise.race([
+        model.generateContent(fullPrompt),
+        timeoutPromise
+      ]);
+      const rawString = response.response.text();
+      
+      try {
+        return JSON.parse(rawString);
+      } catch (parseError) {
+        throw new Error("AI returned malformed JSON — analysis failed");
+      }
+    } catch (error) {
+      console.log(`Gemini attempt ${attempts} failed, retrying...`);
+      
+      if (attempts === maxAttempts) {
+        throw error;
+      }
+      
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+  }
+};
+
+module.exports = { analyzeCodeLogic, analyzeCodeLogicStream, simulateCodeExecution };
