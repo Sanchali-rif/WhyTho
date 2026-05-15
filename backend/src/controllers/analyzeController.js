@@ -1,4 +1,4 @@
-const { analyzeCodeLogic, analyzeCodeLogicStream, simulateCodeExecution } = require('../services/aiService');
+const { analyzeCodeLogic, analyzeCodeLogicStream, simulateCodeExecution, generateTestCases } = require('../services/aiService');
 const { trackAndGetInsights } = require('../services/conceptTracker');
 const AnalysisLog = require('../models/AnalysisLog');
 
@@ -114,4 +114,19 @@ const processSimulation = async (req, res, next) => {
   }
 };
 
-module.exports = { processAnalysis, processAnalysisStream, processSimulation };
+const processGenerateTests = async (req, res, next) => {
+  try {
+    const { code, language, concept, edgeCaseTrigger } = req.body;
+
+    const result = await generateTestCases(code, language, concept, edgeCaseTrigger);
+
+    return res.status(200).json({
+      success: true,
+      data: result
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { processAnalysis, processAnalysisStream, processSimulation, processGenerateTests };

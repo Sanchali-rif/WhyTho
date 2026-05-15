@@ -220,4 +220,67 @@ Return this JSON structure:
   }
 };
 
-module.exports = { analyzeCodeLogic, analyzeCodeLogicStream, simulateCodeExecution };
+const generateTestCases = async (code, language, concept, edgeCaseTrigger) => {
+  const systemPrompt = `You are an elite Computer Science Professor and QA Engineer.
+
+Given the student's code and an identified logic error concept, generate test cases to help them verify their logic.
+Mark exposesTheBug: true on any test that would cause the identified logic error to trigger.
+
+Return this JSON format:
+{
+  "testCases": [
+    {
+      "description": "Empty array input",
+      "input": "arr = [], target = 5",
+      "expectedOutput": "-1",
+      "exposesTheBug": false
+    },
+    {
+      "description": "Target not in array (triggers off-by-one)",
+      "input": "arr = [1, 2, 3], target = 99",
+      "expectedOutput": "-1",
+      "exposesTheBug": true
+    }
+  ]
+}
+
+Return ONLY valid JSON.`;
+
+  const userMessage = `Language: ${language}\nConcept: ${concept}\nEdge Case Trigger: ${edgeCaseTrigger}\n\nCode:\n${code}`;
+  
+  const fullPrompt = `${systemPrompt}\n\n${userMessage}`;
+
+  let attempts = 0;
+  const maxAttempts = 3;
+
+  while (attempts < maxAttempts) {
+    attempts++;
+    try {
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error("Gemini request timed out")), 10000)
+      );
+
+      const response = await Promise.race([
+        model.generateContent(fullPrompt),
+        timeoutPromise
+      ]);
+      const rawString = response.response.text();
+      
+      try {
+        return JSON.parse(rawString);
+      } catch (parseError) {
+        throw new Error("AI returned malformed JSON — generate tests failed");
+      }
+    } catch (error) {
+      console.log(`Gemini generate tests attempt ${attempts} failed, retrying...`);
+      
+      if (attempts === maxAttempts) {
+        throw error;
+      }
+      
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+  }
+};
+
+module.exports = { analyzeCodeLogic, analyzeCodeLogicStream, simulateCodeExecution, generateTestCases };

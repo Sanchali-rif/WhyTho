@@ -1,4 +1,33 @@
+import { useState } from 'react';
+
 export default function Analysis({ navigate, isDark, toggleTheme }) {
+  const [testCases, setTestCases] = useState(null);
+  const [isLoadingTests, setIsLoadingTests] = useState(false);
+
+  const handleGenerateTests = async () => {
+    setIsLoadingTests(true);
+    try {
+      const response = await fetch('http://localhost:5000/api/v1/generate-tests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: `public class Main {\n    public static void main(String[] args) {\n        int[] arr = {1, 2, 3, 4, 5};\n        for(int i = 0; i <= arr.length; i++) {\n            System.out.println(arr[i]);\n        }\n    }\n}`,
+          language: 'java',
+          concept: 'Off-by-One Error',
+          edgeCaseTrigger: 'Loop condition i <= arr.length'
+        })
+      });
+      const result = await response.json();
+      if (result.success && result.data && result.data.testCases) {
+        setTestCases(result.data.testCases);
+      }
+    } catch (err) {
+      console.error('Error generating tests:', err);
+    } finally {
+      setIsLoadingTests(false);
+    }
+  };
+
 
   return (
     <div className="bg-background text-on-background min-h-screen flex font-['Inter'] text-[12px]">
@@ -143,10 +172,63 @@ export default function Analysis({ navigate, isDark, toggleTheme }) {
                 </div>
 
               </div>
+
+              {/* Test Cases Checklist */}
+              {testCases && (
+                <div className="bg-surface-container-low border border-outline-variant rounded p-[12px] flex flex-col gap-[12px]">
+                  <div className="flex items-center gap-[8px]">
+                    <span className="material-symbols-outlined text-primary text-[18px]">fact_check</span>
+                    <h3 className="text-[14px] leading-[20px] font-semibold text-on-surface">
+                      Recommended Test Cases
+                    </h3>
+                  </div>
+                  
+                  <div className="flex flex-col gap-[8px]">
+                    {testCases.map((tc, idx) => (
+                      <div key={idx} className="bg-surface-container-lowest border border-outline-variant rounded p-[8px] flex flex-col gap-[8px]">
+                        <div className="flex items-start gap-[8px]">
+                          <span className={`material-symbols-outlined text-[16px] mt-[2px] ${tc.exposesTheBug ? 'text-error' : 'text-on-surface-variant'}`}>
+                            {tc.exposesTheBug ? 'warning' : 'check_circle'}
+                          </span>
+                          <span className="text-[12px] leading-[16px] font-medium text-on-surface flex-1">
+                            {tc.description}
+                          </span>
+                        </div>
+                        
+                        <div className="bg-surface-container-high rounded p-[8px] font-['JetBrains_Mono'] text-[11px] leading-[14px] flex flex-col gap-[4px] relative group">
+                          <button 
+                            onClick={() => navigator.clipboard.writeText(`// ${tc.description}\n${tc.input}\n// Expected: ${tc.expectedOutput}`)}
+                            className="absolute top-[4px] right-[4px] opacity-0 group-hover:opacity-100 transition-opacity p-[4px] bg-surface-variant hover:bg-primary text-on-surface hover:text-on-primary rounded border border-outline-variant hover:border-primary"
+                            title="Copy for LeetCode"
+                          >
+                            <span className="material-symbols-outlined text-[14px]">content_copy</span>
+                          </button>
+                          <div className="text-on-surface-variant">
+                            <span className="text-primary/70 mr-[4px]">Input:</span>{tc.input}
+                          </div>
+                          <div className="text-on-surface-variant">
+                            <span className="text-primary/70 mr-[4px]">Expected:</span>{tc.expectedOutput}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* ── Footer ── */}
             <div className="mt-auto border-t border-outline-variant p-[12px] flex flex-col gap-[12px] bg-surface">
+              <button
+                onClick={handleGenerateTests}
+                disabled={isLoadingTests}
+                className="w-full bg-secondary-container hover:bg-secondary-container/90 text-on-secondary-container text-[12px] leading-[16px] font-medium py-[8px] px-[12px] rounded transition-colors flex items-center justify-center gap-[8px] h-8 disabled:opacity-50"
+              >
+                <span className={`material-symbols-outlined text-[18px] ${isLoadingTests ? 'animate-spin' : ''}`}>
+                  {isLoadingTests ? 'progress_activity' : 'science'}
+                </span>
+                {isLoadingTests ? 'Generating Tests...' : 'Generate Test Cases'}
+              </button>
               <button
                 id="generate-report-btn"
                 className="w-full bg-primary-container hover:bg-primary-container/90 text-on-primary-container text-[12px] leading-[16px] font-medium py-[8px] px-[12px] rounded transition-colors flex items-center justify-center gap-[8px] h-8"
