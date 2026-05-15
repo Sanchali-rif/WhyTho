@@ -34,7 +34,7 @@ export default function Insights({ navigate, isDark, toggleTheme }) {
               <span className="text-[18px] leading-[24px] font-black tracking-tight text-on-surface">WhyTho</span>
               <div className="flex items-center gap-[4px] bg-surface-container-high px-[8px] py-[4px] rounded-full border border-outline-variant">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span className="text-[10px] leading-[12px] tracking-[0.05em] font-bold text-on-surface-variant uppercase">Live Sync: ON</span>
+                <span className="text-[10px] leading-[12px] tracking-widest font-bold text-on-surface-variant uppercase">Live Sync: ON</span>
               </div>
             </div>
             <div className="flex gap-[8px]">
