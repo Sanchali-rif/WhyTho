@@ -8,12 +8,16 @@ export default function FlowVisualizer({ navigate, isDark, toggleTheme }) {
 
           {/* Header */}
           <div className="px-[16px] py-[12px] border-b border-outline-variant flex items-center justify-between">
-            <div>
-              <h1 className="text-[18px] leading-[24px] tracking-tight font-black text-on-surface">WhyTho</h1>
-              <p className="text-[12px] leading-[16px] text-on-surface-variant flex items-center gap-[4px] mt-[4px]">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                Live Sync: ON
-              </p>
+            <div className="flex items-center gap-[8px]">
+              <span className="text-[18px] leading-[24px] font-black tracking-tight text-on-surface">
+                WhyTho
+              </span>
+              <div className="flex items-center gap-[4px] bg-surface-container-high px-[8px] py-[4px] rounded-full border border-outline-variant">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="text-[10px] leading-[12px] tracking-widest font-bold text-on-surface-variant uppercase">
+                  Live Sync: ON
+                </span>
+              </div>
             </div>
             <div className="flex items-center gap-[8px]">
               <button
