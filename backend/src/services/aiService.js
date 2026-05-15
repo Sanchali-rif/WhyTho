@@ -1,5 +1,12 @@
 const { model } = require('../config/ai');
 
+// Strip markdown code fences that Gemini sometimes wraps around JSON
+const sanitizeJson = (raw) => {
+  let s = raw.trim();
+  s = s.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '');
+  return s;
+};
+
 const buildUserMessage = (code, language) => {
   let context = `Language: ${language}\n\nCode to analyze:\n${code}`;
   const langLower = language.toLowerCase();
@@ -83,7 +90,7 @@ If no logical error is found, return:
       const rawString = response.response.text();
       
       try {
-        return JSON.parse(rawString);
+        return JSON.parse(sanitizeJson(rawString));
       } catch (parseError) {
         throw new Error("AI returned malformed JSON — analysis failed");
       }
@@ -204,7 +211,7 @@ Return this JSON structure:
       const rawString = response.response.text();
       
       try {
-        return JSON.parse(rawString);
+        return JSON.parse(sanitizeJson(rawString));
       } catch (parseError) {
         throw new Error("AI returned malformed JSON — analysis failed");
       }
@@ -267,7 +274,7 @@ Return ONLY valid JSON.`;
       const rawString = response.response.text();
       
       try {
-        return JSON.parse(rawString);
+        return JSON.parse(sanitizeJson(rawString));
       } catch (parseError) {
         throw new Error("AI returned malformed JSON — generate tests failed");
       }
