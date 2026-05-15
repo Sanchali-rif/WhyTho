@@ -1,11 +1,7 @@
-import { useState } from 'react';
-
-export default function FlowVisualizer({ navigate }) {
-  const [isDark, setIsDark] = useState(true);
+export default function FlowVisualizer({ navigate, isDark, toggleTheme }) {
 
   return (
-    <div className={isDark ? 'dark' : ''}>
-      <div className="bg-background text-on-background min-h-screen flex font-['Inter'] text-[12px]">
+    <div className="bg-background text-on-background min-h-screen flex font-['Inter'] text-[12px]">
 
         {/* ── Sidebar Nav ── */}
         <nav className="fixed left-0 top-0 h-full w-[350px] bg-surface flex flex-col border-r border-outline-variant overflow-y-auto z-20">
@@ -23,7 +19,7 @@ export default function FlowVisualizer({ navigate }) {
               <button
                 id="theme-toggle-fv"
                 aria-label="toggle theme"
-                onClick={() => setIsDark(d => !d)}
+                onClick={toggleTheme}
                 className="text-on-surface-variant hover:bg-surface-variant/50 p-[4px] rounded transition-colors"
               >
                 <span className="material-symbols-outlined text-[20px]">
@@ -214,9 +210,9 @@ export default function FlowVisualizer({ navigate }) {
               Select a node to view code context
             </span>
           </div>
-        </main>
+    </main>
 
-      </div>
-    </div>
+  </div>
   );
 }
+

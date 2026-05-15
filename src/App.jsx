@@ -5,13 +5,19 @@ import Insights from './components/Insights';
 
 export default function App() {
   const [page, setPage] = useState('analysis');
+  const [isDark, setIsDark] = useState(true);
+
   const navigate = (p) => setPage(p);
+  const toggleTheme = () => setIsDark((d) => !d);
+
+  const sharedProps = { navigate, isDark, toggleTheme };
 
   return (
-    <>
-      {page === 'analysis' && <Analysis navigate={navigate} />}
-      {page === 'flow'     && <FlowVisualizer navigate={navigate} />}
-      {page === 'insights' && <Insights navigate={navigate} />}
-    </>
+    // .light class activates the light-mode CSS variable overrides in index.css
+    <div className={isDark ? '' : 'light'}>
+      {page === 'analysis' && <Analysis {...sharedProps} />}
+      {page === 'flow'     && <FlowVisualizer {...sharedProps} />}
+      {page === 'insights' && <Insights {...sharedProps} />}
+    </div>
   );
 }

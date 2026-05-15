@@ -20,12 +20,10 @@ const suggestions = [
   { icon: 'check_circle', text: 'Increment step i++ is correct', done: true },
 ];
 
-export default function Insights({ navigate }) {
-  const [isDark, setIsDark] = useState(true);
+export default function Insights({ navigate, isDark, toggleTheme }) {
 
   return (
-    <div className={isDark ? 'dark' : ''}>
-      <div className="bg-background text-on-background min-h-screen flex font-['Inter'] text-[12px]">
+    <div className="bg-background text-on-background min-h-screen flex font-['Inter'] text-[12px]">
 
         {/* ── Sidebar ── */}
         <nav className="fixed left-0 top-0 h-full w-[350px] bg-surface flex flex-col border-r border-outline-variant overflow-y-auto z-20">
@@ -42,7 +40,7 @@ export default function Insights({ navigate }) {
             <div className="flex gap-[8px]">
               <button
                 id="theme-toggle-ins"
-                onClick={() => setIsDark(d => !d)}
+                onClick={toggleTheme}
                 title={isDark ? 'Light mode' : 'Dark mode'}
                 className="text-on-surface-variant hover:bg-surface-variant/50 p-[4px] rounded transition-colors"
               >
@@ -189,7 +187,6 @@ export default function Insights({ navigate }) {
           </div>
         </main>
 
-      </div>
-    </div>
+  </div>
   );
 }

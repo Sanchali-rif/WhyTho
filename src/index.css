@@ -1,92 +1,182 @@
 @import "tailwindcss";
 
-@theme {
-  /* ── Color tokens ── */
-  --color-background:               #10131a;
-  --color-surface:                  #10131a;
-  --color-surface-dim:              #10131a;
-  --color-surface-container-lowest: #0b0e15;
-  --color-surface-container-low:    #191b23;
-  --color-surface-container:        #1d2027;
-  --color-surface-container-high:   #272a31;
-  --color-surface-container-highest:#32353c;
-  --color-surface-bright:           #363941;
-  --color-surface-variant:          #32353c;
-  --color-surface-tint:             #adc6ff;
+/* ── @theme inline: utilities reference CSS variables so they update at runtime ── */
+@theme inline {
+  --color-background:               var(--wt-background);
+  --color-surface:                  var(--wt-surface);
+  --color-surface-dim:              var(--wt-surface-dim);
+  --color-surface-container-lowest: var(--wt-surface-container-lowest);
+  --color-surface-container-low:    var(--wt-surface-container-low);
+  --color-surface-container:        var(--wt-surface-container);
+  --color-surface-container-high:   var(--wt-surface-container-high);
+  --color-surface-container-highest:var(--wt-surface-container-highest);
+  --color-surface-bright:           var(--wt-surface-bright);
+  --color-surface-variant:          var(--wt-surface-variant);
+  --color-surface-tint:             var(--wt-surface-tint);
 
-  --color-on-background:            #e1e2ec;
-  --color-on-surface:               #e1e2ec;
-  --color-on-surface-variant:       #c2c6d6;
-  --color-inverse-surface:          #e1e2ec;
-  --color-inverse-on-surface:       #2e3038;
+  --color-on-background:            var(--wt-on-background);
+  --color-on-surface:               var(--wt-on-surface);
+  --color-on-surface-variant:       var(--wt-on-surface-variant);
+  --color-inverse-surface:          var(--wt-inverse-surface);
+  --color-inverse-on-surface:       var(--wt-inverse-on-surface);
 
-  --color-primary:                  #adc6ff;
-  --color-primary-fixed:            #d8e2ff;
-  --color-primary-fixed-dim:        #adc6ff;
-  --color-primary-container:        #4d8eff;
-  --color-on-primary:               #002e6a;
-  --color-on-primary-fixed:         #001a42;
-  --color-on-primary-fixed-variant: #004395;
-  --color-on-primary-container:     #00285d;
-  --color-inverse-primary:          #005ac2;
+  --color-primary:                  var(--wt-primary);
+  --color-primary-fixed:            var(--wt-primary-fixed);
+  --color-primary-fixed-dim:        var(--wt-primary-fixed-dim);
+  --color-primary-container:        var(--wt-primary-container);
+  --color-on-primary:               var(--wt-on-primary);
+  --color-on-primary-fixed:         var(--wt-on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--wt-on-primary-fixed-variant);
+  --color-on-primary-container:     var(--wt-on-primary-container);
+  --color-inverse-primary:          var(--wt-inverse-primary);
 
-  --color-secondary:                #c0c7d3;
-  --color-secondary-fixed:          #dce3f0;
-  --color-secondary-fixed-dim:      #c0c7d3;
-  --color-secondary-container:      #404752;
-  --color-on-secondary:             #2a313b;
-  --color-on-secondary-fixed:       #151c25;
-  --color-on-secondary-fixed-variant:#404752;
-  --color-on-secondary-container:   #afb5c2;
+  --color-secondary:                var(--wt-secondary);
+  --color-secondary-fixed:          var(--wt-secondary-fixed);
+  --color-secondary-fixed-dim:      var(--wt-secondary-fixed-dim);
+  --color-secondary-container:      var(--wt-secondary-container);
+  --color-on-secondary:             var(--wt-on-secondary);
+  --color-on-secondary-fixed:       var(--wt-on-secondary-fixed);
+  --color-on-secondary-fixed-variant:var(--wt-on-secondary-fixed-variant);
+  --color-on-secondary-container:   var(--wt-on-secondary-container);
 
-  --color-tertiary:                 #ffb786;
-  --color-tertiary-container:       #df7412;
-  --color-tertiary-fixed:           #ffdcc6;
-  --color-tertiary-fixed-dim:       #ffb786;
-  --color-on-tertiary:              #502400;
-  --color-on-tertiary-fixed:        #311400;
-  --color-on-tertiary-fixed-variant:#723600;
-  --color-on-tertiary-container:    #461f00;
+  --color-error:                    var(--wt-error);
+  --color-error-container:          var(--wt-error-container);
+  --color-on-error:                 var(--wt-on-error);
+  --color-on-error-container:       var(--wt-on-error-container);
 
-  --color-error:                    #ffb4ab;
-  --color-error-container:          #93000a;
-  --color-on-error:                 #690005;
-  --color-on-error-container:       #ffdad6;
+  --color-outline:                  var(--wt-outline);
+  --color-outline-variant:          var(--wt-outline-variant);
 
-  --color-outline:                  #8c909f;
-  --color-outline-variant:          #424754;
+  /* non-theme tokens (spacing, radius, fonts stay static) */
+  --spacing-xs:              4px;
+  --spacing-sm:              8px;
+  --spacing-md:              12px;
+  --spacing-lg:              16px;
+  --spacing-gutter:          12px;
+  --spacing-sidebar-width:   350px;
 
-  /* ── Fonts ── */
+  --radius-DEFAULT: 0.125rem;
+  --radius-lg:      0.25rem;
+  --radius-xl:      0.5rem;
+  --radius-full:    0.75rem;
+
   --font-body-md:    "Inter", sans-serif;
   --font-body-sm:    "Inter", sans-serif;
   --font-label-caps: "Inter", sans-serif;
   --font-headline-sm:"Inter", sans-serif;
   --font-code-md:    "JetBrains Mono", monospace;
   --font-code-sm:    "JetBrains Mono", monospace;
+}
 
-  /* ── Spacing ── */
-  --spacing-xs:             4px;
-  --spacing-sm:             8px;
-  --spacing-md:             12px;
-  --spacing-lg:             16px;
-  --spacing-gutter:         12px;
-  --spacing-sidebar-width:  350px;
+/* ── Dark Mode (default) ── */
+:root {
+  --wt-background:               #10131a;
+  --wt-surface:                  #10131a;
+  --wt-surface-dim:              #10131a;
+  --wt-surface-container-lowest: #0b0e15;
+  --wt-surface-container-low:    #191b23;
+  --wt-surface-container:        #1d2027;
+  --wt-surface-container-high:   #272a31;
+  --wt-surface-container-highest:#32353c;
+  --wt-surface-bright:           #363941;
+  --wt-surface-variant:          #32353c;
+  --wt-surface-tint:             #adc6ff;
 
-  /* ── Border Radius ── */
-  --radius-DEFAULT: 0.125rem;
-  --radius-lg:      0.25rem;
-  --radius-xl:      0.5rem;
-  --radius-full:    0.75rem;
+  --wt-on-background:            #e1e2ec;
+  --wt-on-surface:               #e1e2ec;
+  --wt-on-surface-variant:       #c2c6d6;
+  --wt-inverse-surface:          #e1e2ec;
+  --wt-inverse-on-surface:       #2e3038;
+
+  --wt-primary:                  #adc6ff;
+  --wt-primary-fixed:            #d8e2ff;
+  --wt-primary-fixed-dim:        #adc6ff;
+  --wt-primary-container:        #4d8eff;
+  --wt-on-primary:               #002e6a;
+  --wt-on-primary-fixed:         #001a42;
+  --wt-on-primary-fixed-variant: #004395;
+  --wt-on-primary-container:     #00285d;
+  --wt-inverse-primary:          #005ac2;
+
+  --wt-secondary:                #c0c7d3;
+  --wt-secondary-fixed:          #dce3f0;
+  --wt-secondary-fixed-dim:      #c0c7d3;
+  --wt-secondary-container:      #404752;
+  --wt-on-secondary:             #2a313b;
+  --wt-on-secondary-fixed:       #151c25;
+  --wt-on-secondary-fixed-variant:#404752;
+  --wt-on-secondary-container:   #afb5c2;
+
+  --wt-error:                    #ffb4ab;
+  --wt-error-container:          #93000a;
+  --wt-on-error:                 #690005;
+  --wt-on-error-container:       #ffdad6;
+
+  --wt-outline:                  #8c909f;
+  --wt-outline-variant:          #424754;
+}
+
+/* ── Light Mode overrides (applied via .light class on root wrapper) ── */
+.light {
+  --wt-background:               #F9FAFB;
+  --wt-surface:                  #FFFFFF;
+  --wt-surface-dim:              #F3F4F6;
+  --wt-surface-container-lowest: #F9FAFB;
+  --wt-surface-container-low:    #FFFFFF;
+  --wt-surface-container:        #FFFFFF;
+  --wt-surface-container-high:   #F3F4F6;
+  --wt-surface-container-highest:#E5E7EB;
+  --wt-surface-bright:           #FFFFFF;
+  --wt-surface-variant:          #E5E7EB;
+  --wt-surface-tint:             #2563EB;
+
+  --wt-on-background:            #1F2937;
+  --wt-on-surface:               #1F2937;
+  --wt-on-surface-variant:       #6B7280;
+  --wt-inverse-surface:          #1F2937;
+  --wt-inverse-on-surface:       #F9FAFB;
+
+  --wt-primary:                  #2563EB;
+  --wt-primary-fixed:            #DBEAFE;
+  --wt-primary-fixed-dim:        #93C5FD;
+  --wt-primary-container:        #2563EB;
+  --wt-on-primary:               #FFFFFF;
+  --wt-on-primary-fixed:         #1E3A8A;
+  --wt-on-primary-fixed-variant: #1D4ED8;
+  --wt-on-primary-container:     #FFFFFF;
+  --wt-inverse-primary:          #93C5FD;
+
+  --wt-secondary:                #6B7280;
+  --wt-secondary-fixed:          #E5E7EB;
+  --wt-secondary-fixed-dim:      #D1D5DB;
+  --wt-secondary-container:      #DBEAFE;
+  --wt-on-secondary:             #FFFFFF;
+  --wt-on-secondary-fixed:       #1F2937;
+  --wt-on-secondary-fixed-variant:#374151;
+  --wt-on-secondary-container:   #1E40AF;
+
+  --wt-error:                    #DC2626;
+  --wt-error-container:          #FEE2E2;
+  --wt-on-error:                 #FFFFFF;
+  --wt-on-error-container:       #7F1D1D;
+
+  --wt-outline:                  #9CA3AF;
+  --wt-outline-variant:          #D1D5DB;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar        { width: 8px; height: 8px; }
-::-webkit-scrollbar-track  { background: #10131a; }
-::-webkit-scrollbar-thumb  { background: #32353c; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #424754; }
+::-webkit-scrollbar-track  { background: var(--wt-background); }
+::-webkit-scrollbar-thumb  { background: var(--wt-surface-variant); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--wt-outline-variant); }
 
 /* Material Symbols */
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   vertical-align: middle;
+}
+
+/* Light mode card shadow */
+.light .card-surface {
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
 }

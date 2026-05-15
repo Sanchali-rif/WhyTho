@@ -1,13 +1,7 @@
-import { useState } from 'react';
-
-export default function Analysis({ navigate }) {
-  const [isDark, setIsDark] = useState(true);
-
-  const toggleTheme = () => setIsDark((prev) => !prev);
+export default function Analysis({ navigate, isDark, toggleTheme }) {
 
   return (
-    <div className={isDark ? 'dark' : ''}>
-      <div className="bg-background text-on-background min-h-screen flex font-body-sm text-body-sm">
+    <div className="bg-background text-on-background min-h-screen flex font-['Inter'] text-[12px]">
         {/* IDE Container */}
         <div className="flex flex-1 w-full h-screen overflow-hidden">
 
@@ -227,6 +221,6 @@ export default function Analysis({ navigate }) {
 
         </div>
       </div>
-    </div>
   );
 }
+
