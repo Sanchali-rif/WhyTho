@@ -1,5 +1,20 @@
 const { model } = require('../config/ai');
 
+const buildUserMessage = (code, language) => {
+  let context = `Language: ${language}\n\nCode to analyze:\n${code}`;
+  const langLower = language.toLowerCase();
+  
+  if (['javascript', 'typescript'].includes(langLower)) {
+    context += "\n\nNote: Check for closure bugs, async/await misuse, prototype chain errors, and type coercion issues common in JS.";
+  } else if (langLower === 'python') {
+    context += "\n\nNote: Check for mutable default arguments, generator exhaustion, off-by-one in range(), and indentation logic bugs.";
+  } else if (['java', 'c++', 'c'].includes(langLower)) {
+    context += "\n\nNote: Check for memory leaks, null pointer dereferences, integer overflow, and off-by-one in array access.";
+  }
+  
+  return context;
+};
+
 const analyzeCodeLogic = async (code, language) => {
   const systemPrompt = `You are an elite Computer Science Professor and real-time code logic 
 analyzer embedded inside a student's coding environment.
@@ -26,7 +41,10 @@ The JSON must have exactly these fields:
               execution path highlighted versus the correct path. 
               Use subgraph to separate faulty vs correct flows.",
   "hint": "A one-sentence Socratic hint that guides the student 
-           toward the fix without giving it away."
+           toward the fix without giving it away.",
+  "timeComplexity": "Big-O time complexity of this code (e.g. O(n²), O(n log n), O(1)). If no error, give the actual complexity.",
+  "spaceComplexity": "Big-O space complexity (e.g. O(n), O(1)).",
+  "confidence": "Integer 0-100. How confident are you there is a real logical error here. 0 = no error, 100 = definite critical bug."
 }
 
 If no logical error is found, return:
@@ -38,10 +56,13 @@ If no logical error is found, return:
   "edgeCaseTrigger": "None identified",
   "diagram": "graph TD\\n    A[Start] --> B[Logic OK] --> C[End]",
   "hint": "Consider testing with edge cases like empty input or 
-           maximum values."
+           maximum values.",
+  "timeComplexity": "Actual time complexity of the provided code",
+  "spaceComplexity": "Actual space complexity of the provided code",
+  "confidence": 0
 }`;
 
-  const userMessage = `Language: ${language}\n\nCode to analyze:\n${code}`;
+  const userMessage = buildUserMessage(code, language);
   
   const fullPrompt = `${systemPrompt}\n\n${userMessage}`;
 
@@ -104,7 +125,10 @@ The JSON must have exactly these fields:
               execution path highlighted versus the correct path. 
               Use subgraph to separate faulty vs correct flows.",
   "hint": "A one-sentence Socratic hint that guides the student 
-           toward the fix without giving it away."
+           toward the fix without giving it away.",
+  "timeComplexity": "Big-O time complexity of this code (e.g. O(n²), O(n log n), O(1)). If no error, give the actual complexity.",
+  "spaceComplexity": "Big-O space complexity (e.g. O(n), O(1)).",
+  "confidence": "Integer 0-100. How confident are you there is a real logical error here. 0 = no error, 100 = definite critical bug."
 }
 
 If no logical error is found, return:
@@ -116,10 +140,13 @@ If no logical error is found, return:
   "edgeCaseTrigger": "None identified",
   "diagram": "graph TD\\n    A[Start] --> B[Logic OK] --> C[End]",
   "hint": "Consider testing with edge cases like empty input or 
-           maximum values."
+           maximum values.",
+  "timeComplexity": "Actual time complexity of the provided code",
+  "spaceComplexity": "Actual space complexity of the provided code",
+  "confidence": 0
 }`;
 
-  const userMessage = `Language: ${language}\n\nCode to analyze:\n${code}`;
+  const userMessage = buildUserMessage(code, language);
   const fullPrompt = `${systemPrompt}\n\n${userMessage}`;
 
   const result = await model.generateContentStream(fullPrompt);

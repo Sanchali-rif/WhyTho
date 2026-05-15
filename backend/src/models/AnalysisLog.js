@@ -25,6 +25,15 @@ const analysisLogSchema = new mongoose.Schema({
   platform: {
     type: String
   },
+  timeComplexity: {
+    type: String
+  },
+  spaceComplexity: {
+    type: String
+  },
+  confidence: {
+    type: Number
+  },
   timestamp: {
     type: Date,
     default: Date.now

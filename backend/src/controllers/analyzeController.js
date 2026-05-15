@@ -22,7 +22,10 @@ const processAnalysis = async (req, res, next) => {
       conceptIdentified: result.concept,
       severity: result.severity,
       codeLength: code.length,
-      platform
+      platform,
+      timeComplexity: result.timeComplexity,
+      spaceComplexity: result.spaceComplexity,
+      confidence: result.confidence
     }).catch(err => console.error('Error saving AnalysisLog:', err.message));
 
     return res.status(200).json({
@@ -72,7 +75,10 @@ const processAnalysisStream = async (req, res, next) => {
       conceptIdentified: result.concept,
       severity: result.severity,
       codeLength: code.length,
-      platform
+      platform,
+      timeComplexity: result.timeComplexity,
+      spaceComplexity: result.spaceComplexity,
+      confidence: result.confidence
     }).catch(err => console.error('Error saving AnalysisLog:', err.message));
 
     res.write('data: ' + JSON.stringify({ done: true, insights }) + '\n\n');
