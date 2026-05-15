@@ -11,8 +11,12 @@ const processAnalysis = async (req, res, next) => {
     const result = await analyzeCodeLogic(code, language);
 
     let insights = null;
+    let warningTriggered = false;
     if (result.hasError) {
       insights = await trackAndGetInsights(sessionId, result.concept, result.severity, result.hasError);
+      if (insights && insights.persistentGaps && insights.persistentGaps.some(g => g.count >= 3)) {
+        warningTriggered = true;
+      }
     }
 
     AnalysisLog.create({
@@ -31,7 +35,8 @@ const processAnalysis = async (req, res, next) => {
     return res.status(200).json({
       success: true,
       data: result,
-      insights: insights || null
+      insights: insights || null,
+      warningTriggered
     });
   } catch (error) {
     next(error);
@@ -64,8 +69,12 @@ const processAnalysisStream = async (req, res, next) => {
     }
 
     let insights = null;
+    let warningTriggered = false;
     if (result.hasError) {
       insights = await trackAndGetInsights(sessionId, result.concept, result.severity, result.hasError);
+      if (insights && insights.persistentGaps && insights.persistentGaps.some(g => g.count >= 3)) {
+        warningTriggered = true;
+      }
     }
 
     AnalysisLog.create({
@@ -81,7 +90,7 @@ const processAnalysisStream = async (req, res, next) => {
       confidence: result.confidence
     }).catch(err => console.error('Error saving AnalysisLog:', err.message));
 
-    res.write('data: ' + JSON.stringify({ done: true, insights }) + '\n\n');
+    res.write('data: ' + JSON.stringify({ done: true, insights, warningTriggered }) + '\n\n');
     res.end();
   } catch (error) {
     res.write('data: ' + JSON.stringify({ error: error.message }) + '\n\n');

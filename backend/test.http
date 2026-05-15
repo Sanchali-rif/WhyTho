@@ -40,3 +40,16 @@ DELETE http://localhost:5000/api/v1/session
 Content-Type: application/json
 
 { "sessionId": "test-session-001" }
+
+### Trigger warnings by making 3 errors of the same type
+POST http://localhost:5000/api/v1/analyze
+Content-Type: application/json
+
+{ "language": "javascript", "code": "for(let i=0;i<=arr.length;i++){}", "sessionId": "warn-test" }
+
+### Get warnings
+GET http://localhost:5000/api/v1/insights/warnings?sessionId=warn-test
+
+### Get full summary
+GET http://localhost:5000/api/v1/summary?sessionId=warn-test
+
