@@ -180,6 +180,7 @@ export default function Analysis({
 
             {/* ── Footer ── */}
             <div className="mt-auto border-t border-outline-variant p-[12px] flex flex-col gap-[12px] bg-surface">
+              {/*
               <button onClick={handleGenerateTests} disabled={isLoadingTests}
                 className="w-full bg-secondary-container hover:bg-secondary-container/90 text-on-secondary-container text-[12px] leading-[16px] font-medium py-[8px] px-[12px] rounded transition-colors flex items-center justify-center gap-[8px] h-8 disabled:opacity-50">
                 <span className={`material-symbols-outlined text-[18px] ${isLoadingTests ? 'animate-spin' : ''}`}>
@@ -192,6 +193,7 @@ export default function Analysis({
                 <span className={`material-symbols-outlined text-[18px] ${isGeneratingReport ? 'animate-spin' : ''}`}>auto_awesome</span>
                 {isGeneratingReport ? 'Generating Report...' : 'Generate Detailed Report'}
               </button>
+              */}
               <div className="flex items-center justify-center gap-[4px] text-on-surface-variant">
                 <span className="text-[10px] leading-[12px] tracking-widest font-bold text-outline-variant uppercase">Powered by AI</span>
               </div>

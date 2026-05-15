@@ -170,13 +170,13 @@ export default function FlowVisualizer({
 
         {/* ── Footer ── */}
         <div className="mt-auto border-t border-outline-variant p-[12px] flex flex-col gap-[12px] bg-surface shrink-0">
-          <button
+          {/* <button
             id="generate-report-fv"
             className="w-full bg-primary-container hover:bg-primary-container/90 text-on-primary-container text-[12px] leading-[16px] font-medium py-[8px] px-[12px] rounded transition-colors flex items-center justify-center gap-[8px] h-8"
           >
             <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
             Generate Detailed Report
-          </button>
+          </button> */}
           <div className="flex items-center justify-center">
             <span className="text-[10px] leading-[12px] tracking-[0.05em] font-bold text-outline-variant uppercase">Powered by AI</span>
           </div>
