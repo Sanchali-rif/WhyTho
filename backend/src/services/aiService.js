@@ -290,4 +290,80 @@ Return ONLY valid JSON.`;
   }
 };
 
-module.exports = { analyzeCodeLogic, analyzeCodeLogicStream, simulateCodeExecution, generateTestCases };
+const generateDetailedReport = async (code, language, analysisResult) => {
+  const systemPrompt = `You are an elite Computer Science Professor writing a detailed code review report for a university student.
+
+Write a comprehensive, structured Markdown report for the code provided. The report should feel authoritative but educational — like a professor's written feedback on an assignment.
+
+The report MUST include these sections in order:
+# Code Analysis Report
+
+## Executive Summary
+One paragraph summarising the overall quality and the key issue found.
+
+## Logic Error Analysis
+Detailed explanation of the bug, why it happens, and what goes wrong at runtime. Use code examples inline.
+
+## Root Cause
+The underlying CS concept that caused this bug and why students commonly make this mistake.
+
+## Time & Space Complexity
+Analyze the actual complexity of this code with Big-O notation and explain it.
+
+## Step-by-Step Fix
+Numbered steps showing exactly how to fix the issue. Include corrected code snippets.
+
+## Prevention Strategies
+3-5 bullet points on how to avoid this class of bug in future.
+
+## Test Cases to Validate Fix
+A short table with 3-4 test cases (Input | Expected Output | Tests What) showing how to verify the fix works.
+
+## Professor's Note
+A one-paragraph closing note in an encouraging but rigorous tone about what this bug teaches and what to study next.
+
+Write proper Markdown. Use code blocks with language tags. Do NOT add extra commentary outside the report structure.`;
+
+  const userMessage = `Language: ${language}
+
+Code:
+\`\`\`${language}
+${code}
+\`\`\`
+
+Analysis Result:
+- Concept: ${analysisResult?.concept || 'Unknown'}
+- Severity: ${analysisResult?.severity || 'MEDIUM'}
+- Explanation: ${analysisResult?.explanation || 'No explanation available'}
+- Edge Case Trigger: ${analysisResult?.edgeCaseTrigger || 'Unknown'}
+- Time Complexity: ${analysisResult?.timeComplexity || 'Unknown'}
+- Space Complexity: ${analysisResult?.spaceComplexity || 'Unknown'}
+- Hint: ${analysisResult?.hint || 'None'}`;
+
+  const fullPrompt = `${systemPrompt}\n\n${userMessage}`;
+
+  let attempts = 0;
+  const maxAttempts = 3;
+
+  while (attempts < maxAttempts) {
+    attempts++;
+    try {
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Gemini request timed out")), 15000)
+      );
+
+      const response = await Promise.race([
+        model.generateContent(fullPrompt),
+        timeoutPromise
+      ]);
+
+      return response.response.text();
+    } catch (error) {
+      console.log(`Gemini report attempt ${attempts} failed, retrying...`);
+      if (attempts === maxAttempts) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+  }
+};
+
+module.exports = { analyzeCodeLogic, analyzeCodeLogicStream, simulateCodeExecution, generateTestCases, generateDetailedReport };

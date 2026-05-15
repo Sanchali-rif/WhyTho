@@ -19,6 +19,8 @@ export default function App() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [isSimulating, setIsSimulating] = useState(false);
   const [apiError, setApiError] = useState(null);
+  const [reportContent, setReportContent] = useState(null);
+  const [isGeneratingReport, setIsGeneratingReport] = useState(false);
 
   const runAnalysis = useCallback(async () => {
     if (!code.trim()) return;
@@ -61,6 +63,24 @@ export default function App() {
     }
   }, [code, language]);
 
+  const generateReport = useCallback(async () => {
+    if (!code.trim()) return;
+    setIsGeneratingReport(true);
+    try {
+      const res = await fetch('/api/v1/report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, language, analysisResult }),
+      });
+      const json = await res.json();
+      if (json.success) setReportContent(json.data.report);
+    } catch (err) {
+      console.error('Report error:', err);
+    } finally {
+      setIsGeneratingReport(false);
+    }
+  }, [code, language, analysisResult]);
+
   // ────────────────────────────────────────────────────────────────────────
   const navigate = (p) => setPage(p);
   const toggleTheme = () => setIsDark((d) => !d);
@@ -72,6 +92,8 @@ export default function App() {
     isAnalyzing, isSimulating, apiError,
     runAnalysis, runSimulation,
     sessionId: SESSION_ID,
+    reportContent, setReportContent,
+    isGeneratingReport, generateReport,
   };
 
   return (
