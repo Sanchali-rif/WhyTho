@@ -3,8 +3,6 @@
 > **Your real-time CS tutor for underlying logic gaps.**
 > Built as a Chrome Extension for LeetCode and HackerRank.
 
-![WhyTho Extension Demo](./placeholder-for-your-screenshot.png)
-
 ## 🚨 The Problem
 Compilers catch syntax errors. Linters catch bad formatting. Stack traces tell you *where* the code broke. **But nothing tells you *why* the underlying logic is flawed.** When Computer Science students hit a wall, existing IDEs and browser-based coding platforms fail to explain the conceptual gap. Students fall back to trial-and-error, miss the root cause, and never connect their mistakes to core CS fundamentals.
 
@@ -39,3 +37,7 @@ Compilers catch syntax errors. Linters catch bad formatting. Stack traces tell y
 
 Because this is a Chrome Extension + Backend duo, you will need to run two terminal windows.
 
+### 1. Backend Setup
+```bash
+cd backend
+npm install
