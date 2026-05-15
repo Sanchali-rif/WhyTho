@@ -174,28 +174,20 @@ export default function FlowVisualizer({ navigate, isDark, toggleTheme }) {
               </div>
             </div>
 
-            {/* Generate Report CTA */}
-            <button
-              id="generate-report-fv"
-              className="w-full bg-primary text-on-primary text-[18px] leading-[24px] font-semibold tracking-tight py-[8px] px-[12px] rounded hover:bg-primary-fixed-dim transition-colors h-8 flex items-center justify-center text-[12px]"
-            >
-              Generate Detailed Report
-            </button>
           </div>
 
           {/* ── Footer ── */}
-          <div className="mt-auto border-t border-outline-variant bg-surface-container p-[12px] flex flex-col items-center justify-center w-full gap-[8px]">
-            <div className="flex gap-[12px] text-[10px] leading-[12px] tracking-[0.05em] font-bold uppercase">
-              <a href="#" className="text-on-secondary-fixed-variant hover:text-primary transition-colors flex items-center gap-[4px]">
-                <span className="material-symbols-outlined text-[11px]">auto_awesome</span>
-                AI Powered
-              </a>
+          <div className="mt-auto border-t border-outline-variant p-[12px] flex flex-col gap-[12px] bg-surface shrink-0">
+            <button
+              id="generate-report-fv"
+              className="w-full bg-primary-container hover:bg-primary-container/90 text-on-primary-container text-[12px] leading-[16px] font-medium py-[8px] px-[12px] rounded transition-colors flex items-center justify-center gap-[8px] h-8"
+            >
+              <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
+              Generate Detailed Report
+            </button>
+            <div className="flex items-center justify-center">
+              <span className="text-[10px] leading-[12px] tracking-[0.05em] font-bold text-outline-variant uppercase">Powered by AI</span>
             </div>
-            <div className="flex gap-[12px] text-[12px] leading-[16px]">
-              <a href="#" className="text-on-secondary-fixed-variant hover:text-primary transition-colors">Documentation</a>
-              <a href="#" className="text-on-secondary-fixed-variant hover:text-primary transition-colors">Privacy</a>
-            </div>
-            <span className="text-[10px] leading-[12px] tracking-[0.05em] font-bold text-outline-variant uppercase">Powered by AI</span>
           </div>
 
         </nav>

@@ -1,16 +1,43 @@
-# React + Vite
+# 🤔 WhyTho 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Your real-time CS tutor for underlying logic gaps.**
+> Built as a Chrome Extension for LeetCode and HackerRank.
 
-Currently, two official plugins are available:
+## 🚨 The Problem
+Compilers catch syntax errors. Linters catch bad formatting. Stack traces tell you *where* the code broke. **But nothing tells you *why* the underlying logic is flawed.** When Computer Science students hit a wall, existing IDEs and browser-based coding platforms fail to explain the conceptual gap. Students fall back to trial-and-error, miss the root cause, and never connect their mistakes to core CS fundamentals.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 💡 The Solution
+**WhyTho** is a Chrome Extension that lives directly in the student's browser workspace. It analyzes live code in real-time, detects logical and conceptual errors (like Off-by-One, Pointer Aliasing, or Infinite Loops), and explains the gap using plain English and interactive visualizations.
 
-## React Compiler
+### ✨ Key Features
+* **Live DOM Syncing:** Automatically extracts your code from LeetCode or HackerRank editors. Uses a 2-second debounce so it only analyzes when you pause typing.
+* **CS Concept Mapping:** Doesn't just give you the answer. Maps your specific error to a fundamental Computer Science concept.
+* **Code Diff Viewer:** A native, VS Code-style red/green diff viewer to show the structural difference between your flawed logic and the correct approach.
+* **Interactive Flow Visualizer:** Transforms your raw code into a node-based execution flowchart, allowing you to step through the logic and understand variable states at the exact moment of failure.
+* **Seamless Theming:** Fully supports Dark and Light modes to match your IDE preferences.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ The Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Frontend (The Extension)**
+* **React 18** (UI Components & State Management)
+* **Vite** (Build tool + Chrome Extension Plugin for HMR)
+* **Tailwind CSS** (Rapid styling & theming)
+* **Lucide React** (Minimalist iconography)
+
+**Backend (The Brain)**
+* **Node.js & Express** (REST API)
+* **GEMINI API** (Complex logic analysis and JSON parsing)
+* **MongoDB** (Session tracking and learning gap analytics)
+
+---
+
+## 🚀 Quick Start (Local Development)
+
+Because this is a Chrome Extension + Backend duo, you will need to run two terminal windows.
+
+### 1. Backend Setup
+```bash
+cd backend
+npm install
