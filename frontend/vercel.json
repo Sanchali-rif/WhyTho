@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://code-endgame.onrender.com/api/:path*"
+    }
+  ]
+}
